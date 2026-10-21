@@ -1,0 +1,12 @@
+# Arquivos gerados pelo Maven
+**/target/
+
+# Configurações locais e segredos
+.env
+.env.*
+!.env.example
+**/application-local.properties
+**/application-secret.properties
+
+# IDE
+.idea/
