@@ -1,0 +1,12 @@
+# Nunca enviar segredos nem arquivos gerados para dentro da imagem
+.env
+.env.*
+!.env.example
+env
+target/
+logs/
+*.log
+.idea/
+.vscode/
+*.iml
+.git/

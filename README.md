@@ -13,6 +13,7 @@ Este projeto foi desenvolvido utilizando o framework **Spring Boot**, e o motor 
 - **Java 17**
 - **Spring Boot 4** (Web MVC, Thymeleaf, Data JPA, Validation) + **Spring Security** (login, sessão, CSRF, BCrypt)
 - **PostgreSQL** + **Flyway** (migrations versionadas)
+- **Docker** / Docker Compose
 - **Spring Boot DevTools**
 - **Maven** — gerenciamento de dependências e automação de build
 - **Thymeleaf** — motor de templates para integração entre back-end e front-end
@@ -66,6 +67,24 @@ Para confirmar que as ferramentas foram instaladas corretamente, execute:
 java -version
 mvn -version
 ```
+
+## Executando com Docker (recomendado)
+
+Só é preciso ter o **Docker** com o **Docker Compose** (ou Podman + podman-compose). Não precisa instalar Java, Maven nem PostgreSQL.
+
+```bash
+cd logistica-solidaria
+cp .env.example .env        # edite e defina pelo menos DB_PASSWORD
+docker compose up -d --build
+```
+
+- Aplicação: `http://localhost:8080`
+- Banco (para DBeaver/psql): `localhost:5434`, banco `logistica_solidaria`, usuário/senha do `.env`
+- Logs: `docker compose logs -f app`
+- Parar: `docker compose down` (os dados continuam salvos no volume `dados-postgres`)
+- Apagar também os dados: `docker compose down -v`
+
+No Fedora: `sudo dnf install podman-compose` (ou `docker-compose`).
 
 ## Instruções de Instalação e Execução
 
@@ -169,6 +188,8 @@ Os testes usam um banco **H2 em memória** (modo PostgreSQL), então não precis
 ```
 logistica-solidaria/
 ├── .env.example
+├── Dockerfile
+├── docker-compose.yml
 ├── pom.xml
 └── src/
     └── main/
