@@ -18,8 +18,9 @@
       <a th:href="@{/doacoes}">Doações</a>
       <a href="#como-funciona">Como funciona</a>
       <a href="#contato">Contato</a>
-      <a class="btn btn-outline" th:href="@{/login}">Entrar</a>
-      <a class="btn btn-primary" th:href="@{/cadastro}">Cadastrar</a>
+      <a class="btn btn-outline" th:href="@{/login}" th:unless="${usuarioLogado}">Entrar</a>
+      <a class="btn btn-primary" th:href="@{/cadastro}" th:unless="${usuarioLogado}">Cadastrar</a>
+      <a class="btn btn-primary" th:href="@{/dashboard}" th:if="${usuarioLogado}">Meu painel</a>
     </nav>
   </header>
 

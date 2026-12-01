@@ -15,16 +15,16 @@
       <a th:href="@{/doacoes}">🎁 <span>Doações</span></a>
       <a href="#">📋 <span>Pedidos</span></a>
       <a class="active" th:href="@{/rastreamento}">📍 <span>Rastreamento</span></a>
-      <a href="#">🔔 <span>Notificações <em>3</em></span></a>
+      <a href="#">🔔 <span>Notificações</span></a>
       <a th:href="@{/perfil}">👤 <span>Perfil</span></a>
     </nav>
-    <a class="sidebar-logout" th:href="@{/login}">↪ <span>Sair</span></a>
+    <form class="sidebar-logout-form" th:action="@{/logout}" method="post"><button type="submit" class="sidebar-logout" id="logoutBtn">↪ <span>Sair</span></button></form>
   </aside>
   <main class="dashboard-main">
     <header class="dashboard-header">
       <button class="mobile-sidebar-toggle" id="sidebarToggle">☰</button>
       <div><span class="eyebrow">Acompanhamento</span><h1>Rastreamento</h1><p>Acompanhe o caminho de uma doação.</p></div>
-      <div class="avatar">MA</div>
+      <div class="avatar" th:text="${usuarioLogado.iniciais}" th:title="${usuarioLogado.nome}">?</div>
     </header>
     <section class="tracking-card panel">
       <div class="tracking-summary"><div class="tracking-box-icon">📦</div><div><span class="donation-category">DOA-1024</span><h2>Roupas infantis</h2><p>Origem: Maceió - AL &nbsp; → &nbsp; Destino: Rio Largo - AL</p></div><span class="status transit-status">Em transporte</span></div>

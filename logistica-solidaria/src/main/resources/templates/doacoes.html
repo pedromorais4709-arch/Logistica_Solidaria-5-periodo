@@ -17,14 +17,14 @@
       <a th:href="@{/rastreamento}">📍 <span>Rastreamento</span></a>
       <a th:href="@{/perfil}">👤 <span>Perfil</span></a>
     </nav>
-    <a class="sidebar-logout" th:href="@{/login}">↪ <span>Sair</span></a>
+    <form class="sidebar-logout-form" th:action="@{/logout}" method="post"><button type="submit" class="sidebar-logout" id="logoutBtn">↪ <span>Sair</span></button></form>
   </aside>
 
   <main class="dashboard-main">
     <header class="dashboard-header">
       <button class="mobile-sidebar-toggle" id="sidebarToggle">☰</button>
       <div><span class="eyebrow">Contribuições</span><h1>Doações</h1><p>Encontre e acompanhe as doações da plataforma.</p></div>
-      <div class="avatar">MA</div>
+      <div class="avatar" th:text="${usuarioLogado.iniciais}" th:title="${usuarioLogado.nome}">?</div>
     </header>
 
     
@@ -58,7 +58,8 @@
         <div class="donation-meta">
           <span th:text="'📦 ' + ${doacao.quantidade}">Quantidade</span>
           <span th:text="'📍 ' + ${doacao.localizacao}">Local</span>
-          <span th:text="'📅 ' + ${doacao.data}">Data</span>
+          <span th:text="'📅 ' + ${#temporals.format(doacao.dataCadastro, 'dd/MM/yyyy')}">Data</span>
+          <span th:if="${doacao.doador}" th:text="'🙋 ' + ${doacao.doador.primeiroNome}">Doador</span>
         </div>
       </article>
     </div>

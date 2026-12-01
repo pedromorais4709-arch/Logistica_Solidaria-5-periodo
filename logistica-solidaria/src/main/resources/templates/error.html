@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Erro</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+  <link rel="stylesheet" th:href="@{/css/login.css}">
+</head>
+<body class="auth-body">
+  <main class="auth-layout">
+    <section class="auth-card-wrap">
+      <div class="auth-card">
+        <h2>Não foi possível concluir a solicitação</h2>
+        <p>Verifique os dados enviados e tente novamente.</p>
+        <a class="btn btn-primary btn-full" th:href="@{/}">Voltar ao início</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

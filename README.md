@@ -11,7 +11,8 @@ Este projeto foi desenvolvido utilizando o framework **Spring Boot**, e o motor 
 ## Tecnologias Utilizadas
 
 - **Java 17**
-- **Spring Boot** (módulos Web e Thymeleaf)
+- **Spring Boot 4** (Web MVC, Thymeleaf, Data JPA, Validation) + **Spring Security** (login, sessão, CSRF, BCrypt)
+- **PostgreSQL** + **Flyway** (migrations versionadas)
 - **Spring Boot DevTools**
 - **Maven** — gerenciamento de dependências e automação de build
 - **Thymeleaf** — motor de templates para integração entre back-end e front-end
@@ -23,6 +24,7 @@ Para executar este projeto localmente, é necessário possuir os seguintes compo
 
 - Java Development Kit (JDK), versão 17 ou superior
 - Apache Maven
+- PostgreSQL (com um banco vazio chamado `logistica_solidaria`)
 
 ### Instalação no Fedora
 
@@ -67,46 +69,123 @@ mvn -version
 
 ## Instruções de Instalação e Execução
 
-1. Clone o repositório para sua máquina local:
+**Versão atual:** 1.0.0 (definida no `pom.xml`)
+
+1. Clone o repositório e entre na pasta do módulo:
 
 ```bash
 git clone <URL-DO-REPOSITORIO>
-cd logistica-solidaria
+cd Logistica_Solidaria-5-periodo/logistica-solidaria
 ```
 
-2. Execute a aplicação por meio do Maven:
+2. Crie o banco vazio (as tabelas são criadas automaticamente pelo Flyway):
+
+```bash
+createdb -U postgres logistica_solidaria
+```
+
+3. Configure as variáveis de ambiente. Copie o modelo e preencha com seus dados:
+
+```bash
+cp .env.example .env
+```
+
+| Variável | Descrição | Padrão |
+|---|---|---|
+| `DB_URL` | URL JDBC do PostgreSQL | — (obrigatória) |
+| `DB_USERNAME` | Usuário do banco | — (obrigatória) |
+| `DB_PASSWORD` | Senha do banco | — (obrigatória) |
+| `SPRING_PROFILES_ACTIVE` | `dev` ou `prod` | `dev` |
+| `PORT` | Porta HTTP | `8080` |
+| `LOG_FILE` | Arquivo de log (perfil `prod`) | `logs/logistica-solidaria.log` |
+| `REMEMBER_ME_KEY` | Chave do "lembrar de mim" (texto longo aleatório) | aleatória a cada início |
+
+> O arquivo `.env` é lido automaticamente pela aplicação e **nunca deve ser versionado** (já está no `.gitignore`). Variáveis de ambiente do sistema têm prioridade sobre o `.env`.
+
+4. Execute em modo desenvolvimento:
 
 ```bash
 mvn spring-boot:run
 ```
 
-3. Após a inicialização, a aplicação estará disponível no navegador através do seguinte endereço:
+5. Ou gere o JAR e execute sem IDE:
 
-```
-http://localhost:8080
+```bash
+mvn clean package
+java -jar target/logistica-solidaria-1.0.0.jar
 ```
 
-**Observação:** caso a porta 8080 já esteja sendo utilizada por outro processo na máquina, é possível alterá-la no arquivo `src/main/resources/application.properties`:
+Em produção, defina as variáveis no ambiente e use o perfil `prod`:
 
-```properties
-server.port=8081
+```bash
+SPRING_PROFILES_ACTIVE=prod DB_URL=... DB_USERNAME=... DB_PASSWORD=... java -jar target/logistica-solidaria-1.0.0.jar
 ```
+
+A aplicação ficará disponível em `http://localhost:8080`.
+
+### Perfis
+
+- **dev**: logs em nível DEBUG para o pacote da aplicação, cache de templates desligado.
+- **prod**: logs em nível INFO gravados também em arquivo, cache de templates ligado.
+
+### Banco de dados e migrations
+
+As migrations ficam em `src/main/resources/db/migration` e são executadas em ordem na inicialização:
+
+- `V1__criar_doacoes.sql` — cria a tabela `doacoes`
+- `V2__corrigir_tipo_id.sql` — altera o `id` para `BIGINT`
+- `V3__criar_usuarios.sql` — cria a tabela `usuarios` (e-mail único, senha guardada como hash BCrypt)
+- `V4__relacionar_doacao_usuario.sql` — liga cada doação ao usuário que a cadastrou (chave estrangeira `usuario_id`) e adiciona endereço ao usuário
+
+O Hibernate roda com `ddl-auto=validate`: se a entidade e o schema divergirem, a aplicação não sobe. Nunca edite uma migration já aplicada; crie uma nova (`V3__...`).
+
+### Autenticação
+
+- Crie uma conta em `/cadastro` e entre em `/login` com e-mail e senha.
+- Páginas públicas: `/`, `/login` e `/cadastro`. Todas as outras exigem login (quem não está logado é levado para `/login`).
+- Senhas são guardadas apenas como hash BCrypt; formulários são protegidos contra CSRF; o logout é feito por POST.
+- Cada doação fica vinculada ao usuário que a cadastrou; o perfil mostra e edita os dados do usuário logado (o e-mail não muda, pois é o login).
+- Falhas e sucessos de login vão para o log com o e-mail mascarado (`a***@exemplo.com`).
+
+### Testes automatizados
+
+```bash
+mvn test
+```
+
+Os testes usam um banco **H2 em memória** (modo PostgreSQL), então não precisam de Postgres instalado. Eles também rodam automaticamente no `mvn clean package`.
+
+- `DoacaoServiceTest` / `UsuarioServiceTest` — regras de negócio (status inicial, doador obrigatório, categorias e tipos válidos, senhas iguais, e-mail único, hash da senha, edição de perfil).
+- `AplicacaoIntegracaoTest` — sobe a aplicação inteira com banco vazio: migrations em ordem, chave estrangeira, páginas públicas e protegidas, login/logout, CSRF, cadastro de doações e usuários, edição de perfil (inclusive tentativa de alterar outro usuário), validações e páginas de erro sem detalhes internos.
+
+### Tratamento de erros e logs
+
+- Erros nunca exibem stack trace ao usuário; páginas amigáveis em `templates/error/`.
+- Erros inesperados recebem um **código** mostrado na tela e registrado no log, permitindo localizar o problema.
+- Cadastros de doações e de usuários são registrados no log (`INFO`), sem dados sensíveis.
 
 ## Estrutura do Projeto
 
 ```
 logistica-solidaria/
+├── .env.example
 ├── pom.xml
 └── src/
     └── main/
         ├── java/
         │   └── com/logisticasolidaria/
         │       ├── LogisticaSolidariaApplication.java
-        │       ├── controller/     — camada responsável pelo roteamento e tratamento das requisições
-        │       ├── model/          — classes que representam as entidades do sistema (Doação, Usuário)
-        │       └── service/        — camada de regras de negócio e manipulação dos dados simulados
+        │       ├── Config/         — tratamento global de erros
+        │       ├── Controller/     — camada responsável pelo roteamento e tratamento das requisições
+        │       ├── Model/          — classes que representam as entidades do sistema (Doação, Usuário)
+        │       ├── Repository/     — acesso ao banco (Spring Data JPA)
+        │       └── Service/        — camada de regras de negócio
         └── resources/
-            ├── application.properties
+            ├── application.properties          — configuração comum (lê variáveis externas)
+            ├── application-dev.properties      — perfil de desenvolvimento
+            ├── application-prod.properties     — perfil de produção
+            ├── db/migration/        — scripts Flyway
+    └── test/                — testes automatizados (JUnit 5, Mockito, H2)
             ├── static/              — arquivos estáticos (CSS, JavaScript e imagens)
             └── templates/           — páginas HTML processadas pelo Thymeleaf
 ```
@@ -116,11 +195,15 @@ logistica-solidaria/
 | Rota | Descrição |
 |---|---|
 | `/` | Página inicial da plataforma |
-| `/login` | Autenticação de usuários |
-| `/cadastro` | Cadastro de novos usuários |
+| `/login` | Autenticação de usuários (pública) |
+| `/cadastro` | Cadastro de novos usuários (pública) |
 | `/dashboard` | Painel com estatísticas gerais e doações recentes |
 | `/doacoes` | Listagem de doações, com filtros por status e categoria |
 | `/doacoes/nova` | Formulário para cadastro de novas doações |
 | `/rastreamento` | Acompanhamento do status de uma doação |
-| `/perfil` | Visualização e edição dos dados do usuário |
+| `/perfil` | Visualização e edição dos dados do usuário logado |
 
+
+## Observações
+
+- As telas de **Pedidos**, **Notificações**, **Rastreamento** e **Esqueci minha senha** ainda são apenas visuais (sem back-end).

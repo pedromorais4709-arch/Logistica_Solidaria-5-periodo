@@ -15,22 +15,22 @@
       <a th:href="@{/doacoes}">🎁 <span>Doações</span></a>
       <a href="#">📋 <span>Pedidos</span></a>
       <a th:href="@{/rastreamento}">📍 <span>Rastreamento</span></a>
-      <a href="#">🔔 <span>Notificações <em>3</em></span></a>
+      <a href="#">🔔 <span>Notificações</span></a>
       <a th:href="@{/perfil}">👤 <span>Perfil</span></a>
     </nav>
-    <a class="sidebar-logout" th:href="@{/login}" id="logoutBtn">↪ <span>Sair</span></a>
+    <form class="sidebar-logout-form" th:action="@{/logout}" method="post"><button type="submit" class="sidebar-logout" id="logoutBtn">↪ <span>Sair</span></button></form>
   </aside>
   <main class="dashboard-main">
     <header class="dashboard-header">
       <button class="mobile-sidebar-toggle" id="sidebarToggle">☰</button>
       <div><span class="eyebrow">Painel de controle</span><h1>Olá, <span th:text="${nomeUsuario}">Usuário</span>! 👋</h1><p>Acompanhe suas atividades na plataforma.</p></div>
-      <div class="header-user"><span>🔔</span><div class="avatar">MA</div></div>
+      <div class="header-user"><span>🔔</span><div class="avatar" th:text="${usuarioLogado.iniciais}" th:title="${usuarioLogado.nome}">?</div></div>
     </header>
     <section class="dashboard-stats">
-      <article class="dash-stat"><div class="stat-icon">🎁</div><span>Total de doações</span><strong th:text="${totalDoacoes}">0</strong><small>+8% este mês</small></article>
+      <article class="dash-stat"><div class="stat-icon">🎁</div><span>Total de doações</span><strong th:text="${totalDoacoes}">0</strong><small>Em toda a plataforma</small></article>
       <article class="dash-stat"><div class="stat-icon pending">⏳</div><span>Doações pendentes</span><strong th:text="${pendentes}">0</strong><small>Aguardando ação</small></article>
-      <article class="dash-stat"><div class="stat-icon delivered">✓</div><span>Doações entregues</span><strong th:text="${entregues}">0</strong><small>+12% este mês</small></article>
-      <article class="dash-stat"><div class="stat-icon orders">📋</div><span>Pedidos ativos</span><strong>04</strong><small>3 novos hoje</small></article>
+      <article class="dash-stat"><div class="stat-icon delivered">✓</div><span>Doações entregues</span><strong th:text="${entregues}">0</strong><small>Chegaram ao destino</small></article>
+      <article class="dash-stat"><div class="stat-icon orders">🙋</div><span>Minhas doações</span><strong th:text="${minhasDoacoes}">0</strong><small>Cadastradas por você</small></article>
     </section>
     <section class="dashboard-grid">
       <article class="panel recent-panel">
@@ -40,7 +40,7 @@
           <tr th:each="doacao : ${doacoesRecentes}">
             <td><b th:text="${doacao.nome}">Nome</b><small th:text="${doacao.id}">ID</small></td>
             <td th:text="${doacao.categoria}">Categoria</td>
-            <td th:text="${doacao.data}">Data</td>
+            <td th:text="${#temporals.format(doacao.dataCadastro, 'dd/MM/yyyy')}">Data</td>
             <td>
               <span class="status delivered-status" th:if="${doacao.status == 'Entregue'}" th:text="${doacao.status}">Status</span>
               <span class="status transit-status" th:if="${doacao.status == 'Em transporte'}" th:text="${doacao.status}">Status</span>

@@ -1,47 +1,22 @@
+// Validação rápida no navegador. O servidor valida tudo de novo (a validação real é a do back-end).
 const cadastroForm = document.getElementById("cadastroForm");
 if (cadastroForm) {
   cadastroForm.addEventListener("submit", e => {
-    e.preventDefault();
-
-    const fields = {
-      nome: document.getElementById("nome"),
-      telefone: document.getElementById("telefone"),
-      email: document.getElementById("cadEmail"),
-      tipo: document.getElementById("tipo"),
-      senha: document.getElementById("cadSenha"),
-      confirmar: document.getElementById("confirmarSenha")
-    };
-
-    Object.keys(fields).forEach(key => {
-      const error = document.getElementById(key === "email" ? "cadEmailError" :
-        key === "confirmar" ? "confirmarSenhaError" : key + "Error");
-      if (error) error.textContent = "";
-    });
+    const val = id => document.getElementById(id);
+    const ids = ["nome", "telefone", "email", "tipo", "senha", "confirmarSenha", "aceitouTermos"];
+    ids.forEach(id => { const el = val(id + "Error"); if (el) el.textContent = ""; });
 
     let valid = true;
-    const show = (id, text) => { document.getElementById(id).textContent = text; valid = false; };
+    const show = (id, text) => { val(id + "Error").textContent = text; valid = false; };
 
-    if (fields.nome.value.trim().length < 3) show("nomeError", "Informe seu nome completo.");
-    if (fields.telefone.value.trim().length < 8) show("telefoneError", "Informe um telefone válido.");
-    if (!fields.email.value.includes("@")) show("cadEmailError", "Digite um e-mail válido.");
-    if (!fields.tipo.value) show("tipoError", "Selecione o tipo de usuário.");
-    if (fields.senha.value.length < 6) show("cadSenhaError", "Use pelo menos 6 caracteres.");
-    if (fields.senha.value !== fields.confirmar.value) show("confirmarSenhaError", "As senhas não são iguais.");
+    if (val("nome").value.trim().length < 3) show("nome", "Informe seu nome completo.");
+    if (val("telefone").value.trim().length < 8) show("telefone", "Informe um telefone válido.");
+    if (!val("email").value.includes("@")) show("email", "Digite um e-mail válido.");
+    if (!val("tipo").value) show("tipo", "Selecione o tipo de usuário.");
+    if (val("senha").value.length < 6) show("senha", "Use pelo menos 6 caracteres.");
+    if (val("senha").value !== val("confirmarSenha").value) show("confirmarSenha", "As senhas não são iguais.");
+    if (!val("aceitouTermos").checked) show("aceitouTermos", "Aceite os termos de uso para continuar.");
 
-    const termos = document.getElementById("termos");
-    if (!termos.checked) {
-      alert("Aceite os termos de uso para continuar.");
-      valid = false;
-    }
-
-    const message = document.getElementById("cadastroMessage");
-    if (!valid) {
-      message.classList.remove("show");
-      return;
-    }
-
-    message.textContent = "Cadastro validado com sucesso!";
-    message.classList.add("show");
-    cadastroForm.reset();
+    if (!valid) e.preventDefault();
   });
 }

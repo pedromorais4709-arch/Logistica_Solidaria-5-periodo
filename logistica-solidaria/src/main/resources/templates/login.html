@@ -6,6 +6,7 @@
   <link rel="stylesheet" th:href="@{/css/style.css}">
   <link rel="stylesheet" th:href="@{/css/login.css}">
   <link rel="stylesheet" th:href="@{/css/responsivo.css}">
+  <style>.form-message-erro{background:#fdecea!important;color:#a93226!important;border-color:#f5c6cb!important}</style>
 </head>
 <body class="auth-body">
   <main class="auth-layout">
@@ -15,17 +16,19 @@
       <div class="auth-decoration">🤝　📦　❤️</div>
     </section>
     <section class="auth-card-wrap">
-      <form class="auth-card" id="loginForm" novalidate>
+      <form class="auth-card" id="loginForm" th:action="@{/login}" method="post" novalidate>
         <a class="back-link" th:href="@{/}">← Voltar para o início</a>
         <h2>Entrar</h2><p class="form-intro">Acesse sua conta do Logística Solidária.</p>
-        <div class="form-message" id="loginMessage"></div>
+        <div class="form-message show" id="loginMessage" th:if="${mensagem}" th:text="${mensagem}"></div>
+        <div class="form-message show" th:if="${param.saiu}">Você saiu da sua conta.</div>
+        <div class="form-message show form-message-erro" th:if="${param.erro}">E-mail ou senha incorretos.</div>
         <label for="email">E-mail</label>
-        <input id="email" type="email" placeholder="seu@email.com" autocomplete="email">
+        <input id="email" name="email" type="email" maxlength="150" placeholder="seu@email.com" autocomplete="email" th:value="${emailCadastrado}">
         <small class="field-error" id="emailError"></small>
         <label for="senha">Senha</label>
-        <div class="password-wrap"><input id="senha" type="password" placeholder="Digite sua senha" autocomplete="current-password"><button type="button" class="password-toggle" data-target="senha">👁</button></div>
+        <div class="password-wrap"><input id="senha" name="senha" type="password" maxlength="72" placeholder="Digite sua senha" autocomplete="current-password"><button type="button" class="password-toggle" data-target="senha">👁</button></div>
         <small class="field-error" id="senhaError"></small>
-        <div class="form-row-between"><label class="check"><input type="checkbox"> Lembrar de mim</label><a href="#" id="forgotPassword">Esqueci minha senha</a></div>
+        <div class="form-row-between"><label class="check"><input type="checkbox" name="lembrar"> Lembrar de mim</label><a href="#" id="forgotPassword">Esqueci minha senha</a></div>
         <button class="btn btn-primary btn-full" type="submit">Entrar</button>
         <p class="auth-footer">Ainda não possui uma conta? <a th:href="@{/cadastro}">Cadastre-se</a></p>
       </form>

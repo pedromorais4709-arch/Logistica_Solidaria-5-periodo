@@ -12,12 +12,12 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.example</groupId>
-    <artifactId>index</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <groupId>com.logisticasolidaria</groupId>
+    <artifactId>logistica-solidaria</artifactId>
+    <version>1.0.0</version>
 
-    <name>index</name>
-    <description/>
+    <name>logistica-solidaria</name>
+    <description>Plataforma de gestao de doacoes - Logistica Solidaria</description>
 
     <properties>
         <java.version>17</java.version>
@@ -61,6 +61,12 @@
         <scope>runtime</scope>
     </dependency>
 
+    <!-- Autenticacao (login por formulario, sessao, CSRF, BCrypt) -->
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-security</artifactId>
+    </dependency>
+
     <dependency>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-devtools</artifactId>
@@ -80,14 +86,35 @@
         <scope>test</scope>
     </dependency>
 
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-security-test</artifactId>
+        <scope>test</scope>
+    </dependency>
+
+    <!-- Banco em memoria usado somente nos testes automatizados -->
+    <dependency>
+        <groupId>com.h2database</groupId>
+        <artifactId>h2</artifactId>
+        <scope>test</scope>
+    </dependency>
+
 </dependencies>
 
     <build>
+        <finalName>${project.artifactId}-${project.version}</finalName>
         <plugins>
 
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>build-info</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
 
         </plugins>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Algo deu errado</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+  <link rel="stylesheet" th:href="@{/css/login.css}">
+</head>
+<body class="auth-body">
+  <main class="auth-layout">
+    <section class="auth-card-wrap">
+      <div class="auth-card">
+        <h2>500 — Algo deu errado</h2>
+        <p>Ocorreu um erro inesperado. Tente novamente mais tarde.</p>
+        <p th:if="${codigo}">Código do erro: <strong th:text="${codigo}"></strong></p>
+        <a class="btn btn-primary btn-full" th:href="@{/}">Voltar ao início</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
