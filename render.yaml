@@ -1,0 +1,23 @@
+# Blueprint do Render: New -> Blueprint -> escolha este repositorio.
+# As variaveis com "sync: false" sao pedidas no painel; nenhuma senha fica no Git.
+services:
+  - type: web
+    name: logistica-solidaria
+    runtime: docker
+    plan: free
+    region: ohio   # mesma regiao do banco Neon (us-east-2)
+    branch: main
+    dockerfilePath: ./logistica-solidaria/Dockerfile
+    dockerContext: ./logistica-solidaria
+    healthCheckPath: /login
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: REMEMBER_ME_KEY
+        generateValue: true
