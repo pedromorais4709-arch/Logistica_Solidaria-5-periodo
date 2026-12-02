@@ -1,0 +1,17 @@
+# Sobe só a aplicação, usando o banco Neon (nuvem) definido em DB_URL / DB_USERNAME / DB_PASSWORD no .env:
+#   docker compose -f docker-compose.neon.yml up -d --build
+name: logistica-neon
+services:
+  app:
+    build: .
+    image: logistica-solidaria:1.0.0
+    container_name: logistica-solidaria-neon
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-prod}
+      DB_URL: ${DB_URL:?Defina DB_URL no arquivo .env}
+      DB_USERNAME: ${DB_USERNAME:?Defina DB_USERNAME no arquivo .env}
+      DB_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD no arquivo .env}
+      REMEMBER_ME_KEY: ${REMEMBER_ME_KEY:-}
+    ports:
+      - "${PORT:-8080}:8080"

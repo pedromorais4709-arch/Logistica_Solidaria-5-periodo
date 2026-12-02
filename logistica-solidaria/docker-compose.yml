@@ -1,4 +1,4 @@
-# Sobe a aplicação + PostgreSQL:   docker compose up -d --build
+# Sobe a aplicação + PostgreSQL local (para usar o Neon: docker-compose.neon.yml):   docker compose up -d --build
 # Os valores vêm do arquivo .env desta pasta (copie de .env.example).
 services:
   db:
@@ -7,8 +7,8 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_DB: logistica_solidaria
-      POSTGRES_USER: ${DB_USERNAME:-postgres}
-      POSTGRES_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD no arquivo .env}
+      POSTGRES_USER: ${LOCAL_DB_USERNAME:-postgres}
+      POSTGRES_PASSWORD: ${LOCAL_DB_PASSWORD:?Defina LOCAL_DB_PASSWORD no arquivo .env}
     volumes:
       - dados-postgres:/var/lib/postgresql/data
     # Porta do banco exposta só no próprio computador (para DBeaver/psql). 5434 evita conflito com outros Postgres.
@@ -32,8 +32,8 @@ services:
       SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-prod}
       # Dentro do Docker o banco é acessado pelo nome do serviço ("db"), não por localhost
       DB_URL: jdbc:postgresql://db:5432/logistica_solidaria
-      DB_USERNAME: ${DB_USERNAME:-postgres}
-      DB_PASSWORD: ${DB_PASSWORD}
+      DB_USERNAME: ${LOCAL_DB_USERNAME:-postgres}
+      DB_PASSWORD: ${LOCAL_DB_PASSWORD}
       REMEMBER_ME_KEY: ${REMEMBER_ME_KEY:-}
     ports:
       - "${PORT:-8080}:8080"

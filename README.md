@@ -1,6 +1,6 @@
 # Logística Solidária
 
-# Alunos: Pedro Barbosa Morais e Samuel Castello Branco
+**Integrantes:** Pedro Barbosa Morais e Samuel Castello Branco
 
 ## Descrição do Projeto
 
@@ -74,15 +74,25 @@ Só é preciso ter o **Docker** com o **Docker Compose** (ou Podman + podman-com
 
 ```bash
 cd logistica-solidaria
-cp .env.example .env        # edite e defina pelo menos DB_PASSWORD
+cp .env.example .env        # edite e defina pelo menos LOCAL_DB_PASSWORD
 docker compose up -d --build
 ```
 
 - Aplicação: `http://localhost:8080`
-- Banco (para DBeaver/psql): `localhost:5434`, banco `logistica_solidaria`, usuário/senha do `.env`
+- Banco (para DBeaver/psql): `localhost:5434`, banco `logistica_solidaria`, usuário/senha em `LOCAL_DB_USERNAME`/`LOCAL_DB_PASSWORD` no `.env`
 - Logs: `docker compose logs -f app`
 - Parar: `docker compose down` (os dados continuam salvos no volume `dados-postgres`)
 - Apagar também os dados: `docker compose down -v`
+
+### Usando o banco Neon (nuvem)
+
+Preencha `DB_URL`, `DB_USERNAME` e `DB_PASSWORD` no `.env` com os dados do painel do Neon (modelo no `.env.example`) e suba só a aplicação:
+
+```bash
+docker compose -f docker-compose.neon.yml up -d --build
+```
+
+Use o endereço direto do Neon (sem `-pooler`), por causa das migrations do Flyway. Usuário e senha não vão dentro da URL.
 
 No Fedora: `sudo dnf install podman-compose` (ou `docker-compose`).
 
@@ -93,7 +103,7 @@ No Fedora: `sudo dnf install podman-compose` (ou `docker-compose`).
 1. Clone o repositório e entre na pasta do módulo:
 
 ```bash
-git clone <URL-DO-REPOSITORIO>
+git clone https://github.com/pedromorais4709-arch/Logistica_Solidaria-5-periodo.git
 cd Logistica_Solidaria-5-periodo/logistica-solidaria
 ```
 
@@ -228,3 +238,7 @@ logistica-solidaria/
 ## Observações
 
 - As telas de **Pedidos**, **Notificações**, **Rastreamento** e **Esqueci minha senha** ainda são apenas visuais (sem back-end).
+
+## Licença
+
+Distribuído sob a licença MIT. Consulte o arquivo `LICENSE`.
