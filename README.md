@@ -241,8 +241,7 @@ logistica-solidaria/
 
 ## Contribuição do Claude (IA)
 
-O assistente **Claude** (Anthropic) mexeu **apenas na parte do front-end**: pequenos ajustes visuais no CSS (foco visível para navegação por teclado, efeitos de hover em links, tabelas e cartões, animação nos modais e respeito à preferência de movimento reduzido). Também removeu os comentários que havia deixado no código. Regras de negócio, back-end e banco de dados não foram alterados.
-
+O assistente **Claude** (Anthropic) mexeu **apenas na parte do front-end**: pequenos ajustes visuais no CSS (foco visível para navegação por teclado, efeitos de hover em links, tabelas e cartões, animação nos modais e respeito à preferência de movimento reduzido).
 ## Licença
 
 Distribuído sob a licença MIT. Consulte o arquivo `LICENSE`.
