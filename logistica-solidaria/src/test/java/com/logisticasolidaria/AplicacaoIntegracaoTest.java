@@ -41,10 +41,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
 
-/**
- * Sobe a aplicação inteira contra um banco vazio (H2), executando as migrations Flyway,
- * a validação de schema do Hibernate e a configuração real do Spring Security.
- */
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
@@ -77,12 +73,10 @@ class AplicacaoIntegracaoTest {
         return usuarioRepository.save(u);
     }
 
-    /** Simula uma sessão já autenticada como o usuário informado. */
     private static RequestPostProcessor logadoComo(Usuario u) {
         return SecurityMockMvcRequestPostProcessors.user(u.getEmail()).roles("USUARIO");
     }
 
-    // ---------- Banco ----------
 
     @Test
     void migrationsExecutadasEmOrdem() {
@@ -99,7 +93,6 @@ class AplicacaoIntegracaoTest {
                 .isInstanceOf(DataIntegrityViolationException.class);
     }
 
-    // ---------- Acesso ----------
 
     @ParameterizedTest
     @ValueSource(strings = {"/", "/login", "/cadastro"})
@@ -165,7 +158,6 @@ class AplicacaoIntegracaoTest {
                 .andExpect(content().string(not(containsString("Mariana"))));
     }
 
-    // ---------- Doações ----------
 
     @Test
     void cadastraDoacaoVinculadaAoUsuarioLogado() throws Exception {
@@ -212,7 +204,6 @@ class AplicacaoIntegracaoTest {
         assertThat(doacaoRepository.count()).isZero();
     }
 
-    // ---------- Cadastro de usuário ----------
 
     private ResultActions cadastrar(String email, String senha, String confirmar) throws Exception {
         return mvc.perform(post("/cadastro").with(csrf())
@@ -265,7 +256,6 @@ class AplicacaoIntegracaoTest {
         assertThat(usuarioRepository.count()).isEqualTo(1);
     }
 
-    // ---------- Perfil ----------
 
     @Test
     void perfilMostraEAtualizaDadosDoUsuarioLogado() throws Exception {
@@ -309,7 +299,6 @@ class AplicacaoIntegracaoTest {
                 .andExpect(model().attributeHasFieldErrors("perfilForm", "nome", "telefone"));
     }
 
-    // ---------- Erros ----------
 
     @Test
     void errosNaoExpoemDetalhesInternos() throws Exception {

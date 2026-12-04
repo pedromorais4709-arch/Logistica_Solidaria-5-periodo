@@ -1,5 +1,3 @@
-# Blueprint do Render: New -> Blueprint -> escolha este repositorio.
-# As variaveis com "sync: false" sao pedidas no painel; nenhuma senha fica no Git.
 services:
   - type: web
     name: logistica-solidaria

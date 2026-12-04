@@ -40,13 +40,6 @@ public class UsuarioService {
         return usuarioRepository.findByEmail(normalizarEmail(email));
     }
 
-    /**
-     * Regras de negócio do cadastro:
-     * - tipo deve ser um dos permitidos;
-     * - senha e confirmação devem ser iguais;
-     * - e-mail é único (comparação sem diferenciar maiúsculas/minúsculas);
-     * - a senha é gravada apenas como hash BCrypt.
-     */
     @Transactional
     public Usuario cadastrar(CadastroUsuarioForm form) {
         if (!TIPOS_VALIDOS.contains(form.getTipo())) {
@@ -75,7 +68,6 @@ public class UsuarioService {
             log.info("Usuário cadastrado: id={}, tipo={}", salvo.getId(), salvo.getTipo());
             return salvo;
         } catch (DataIntegrityViolationException e) {
-            // Dois cadastros simultâneos com o mesmo e-mail: a constraint UNIQUE do banco garante a regra
             throw new CadastroInvalidoException("email", "Este e-mail já está cadastrado.");
         }
     }

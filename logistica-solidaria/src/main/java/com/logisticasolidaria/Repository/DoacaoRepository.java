@@ -8,7 +8,6 @@ import java.util.List;
 
 public interface DoacaoRepository extends JpaRepository<Doacao, Long> {
 
-    /** Todas as doações, mais novas primeiro, já trazendo o doador (evita N+1 consultas). */
     @EntityGraph(attributePaths = "doador")
     List<Doacao> findAllByOrderByIdDesc();
 

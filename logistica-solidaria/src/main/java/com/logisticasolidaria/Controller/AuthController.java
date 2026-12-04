@@ -26,7 +26,6 @@ public class AuthController {
         this.usuarioService = usuarioService;
     }
 
-    /** Quem já está logado não precisa ver login/cadastro. */
     @GetMapping("/login")
     public String loginPage(@ModelAttribute(name = "usuarioLogado", binding = false) Usuario usuarioLogado) {
         return usuarioLogado != null ? "redirect:/dashboard" : "login";
@@ -63,7 +62,6 @@ public class AuthController {
         }
     }
 
-    /** Nunca devolve a senha digitada para a página. */
     private void limparSenhas(CadastroUsuarioForm form) {
         form.setSenha(null);
         form.setConfirmarSenha(null);

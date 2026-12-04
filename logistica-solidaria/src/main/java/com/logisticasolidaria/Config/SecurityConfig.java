@@ -24,7 +24,6 @@ public class SecurityConfig {
 
     private static final Logger log = LoggerFactory.getLogger(SecurityConfig.class);
 
-    /** Páginas acessíveis sem login. Todo o resto exige autenticação. */
     private static final String[] PUBLICAS = {
             "/", "/login", "/cadastro", "/error", "/error/**",
             "/css/**", "/js/**", "/images/**", "/favicon.ico"
@@ -34,7 +33,6 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http, UserDetailsService userDetailsService,
                                                    @Value("${app.remember-me.key:}") String rememberMeKey)
             throws Exception {
-        // Sem chave configurada, gera uma aleatória: o "lembrar de mim" só vale até reiniciar a aplicação
         String chave = rememberMeKey.isBlank() ? UUID.randomUUID().toString() : rememberMeKey;
 
         http
@@ -61,7 +59,6 @@ public class SecurityConfig {
         return http.build();
     }
 
-    /** Busca o usuário pelo e-mail no banco; a senha é conferida contra o hash BCrypt. */
     @Bean
     public UserDetailsService userDetailsService(UsuarioService usuarioService) {
         return email -> usuarioService.buscarPorEmail(email)
@@ -88,7 +85,6 @@ public class SecurityConfig {
                 event.getException().getClass().getSimpleName());
     }
 
-    /** Não grava o e-mail completo no log: "ana@exemplo.com" -> "a***@exemplo.com". */
     static String mascarar(String email) {
         int arroba = email.indexOf('@');
         return arroba <= 0 ? "***" : email.charAt(0) + "***" + email.substring(arroba);

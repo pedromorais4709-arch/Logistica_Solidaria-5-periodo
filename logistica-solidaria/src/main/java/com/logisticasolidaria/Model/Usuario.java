@@ -9,10 +9,6 @@ import jakarta.persistence.Table;
 
 import java.time.LocalDateTime;
 
-/**
- * Usuário persistido. Os dados digitados nos formulários chegam por
- * {@link CadastroUsuarioForm} e {@link PerfilForm}; esta classe nunca guarda a senha em texto puro.
- */
 @Entity
 @Table(name = "usuarios")
 public class Usuario {
@@ -36,14 +32,12 @@ public class Usuario {
     @Column(length = 150)
     private String endereco;
 
-    /** Hash BCrypt da senha. */
     @Column(name = "senha_hash", nullable = false, length = 100)
     private String senhaHash;
 
     @Column(name = "data_cadastro", nullable = false)
     private LocalDateTime dataCadastro;
 
-    /** Iniciais para o avatar (ex.: "Ana Souza" -> "AS"). */
     public String getIniciais() {
         if (nome == null || nome.isBlank()) return "?";
         String[] partes = nome.trim().split("\\s+");

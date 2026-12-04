@@ -1,6 +1,5 @@
 package com.logisticasolidaria.Service;
 
-/** Violação de regra de negócio no cadastro, associada a um campo do formulário. */
 public class CadastroInvalidoException extends RuntimeException {
 
     private final String campo;

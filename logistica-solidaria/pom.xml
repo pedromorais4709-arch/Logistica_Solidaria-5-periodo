@@ -61,7 +61,6 @@
         <scope>runtime</scope>
     </dependency>
 
-    <!-- Autenticacao (login por formulario, sessao, CSRF, BCrypt) -->
     <dependency>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-security</artifactId>
@@ -92,7 +91,6 @@
         <scope>test</scope>
     </dependency>
 
-    <!-- Banco em memoria usado somente nos testes automatizados -->
     <dependency>
         <groupId>com.h2database</groupId>
         <artifactId>h2</artifactId>

@@ -57,7 +57,6 @@ public class Doacao {
     @Column(name = "data_cadastro")
     private LocalDate dataCadastro;
 
-    /** Usuário que cadastrou a doação (relacionamento N doações : 1 usuário). */
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "usuario_id")
     private Usuario doador;

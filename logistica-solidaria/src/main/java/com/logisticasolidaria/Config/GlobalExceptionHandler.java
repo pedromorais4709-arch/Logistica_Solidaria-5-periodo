@@ -13,10 +13,6 @@ import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.util.UUID;
 
-/**
- * Trata erros: registra o detalhe completo no log (com um código de rastreio)
- * e mostra ao usuário apenas uma mensagem genérica + o código.
- */
 @ControllerAdvice
 public class GlobalExceptionHandler {
 
@@ -31,7 +27,6 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(Exception.class)
     public String erro(Exception ex, HttpServletRequest request, HttpServletResponse response, Model model) {
-        // Erros do cliente (400, 405, 415...) mantêm o status correto e não viram 500
         if (ex instanceof ErrorResponse er && er.getStatusCode().is4xxClientError()) {
             log.warn("Requisição inválida ({}): {} {} - {}", er.getStatusCode().value(),
                     request.getMethod(), request.getRequestURI(), ex.getClass().getSimpleName());

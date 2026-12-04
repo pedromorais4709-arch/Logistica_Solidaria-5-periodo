@@ -4,7 +4,6 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
-/** Campos que o próprio usuário pode alterar no perfil (e-mail e tipo não mudam por aqui). */
 public class PerfilForm {
 
     @NotBlank(message = "Informe seu nome.")

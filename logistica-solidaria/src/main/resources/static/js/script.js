@@ -1,5 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // Menu mobile
   const menuToggle = document.getElementById("menuToggle");
   const navLinks = document.getElementById("navLinks");
   if (menuToggle && navLinks) {
@@ -7,14 +6,12 @@ document.addEventListener("DOMContentLoaded", () => {
     navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => navLinks.classList.remove("open")));
   }
 
-  // Menu lateral do dashboard
   const sidebarToggle = document.getElementById("sidebarToggle");
   const sidebar = document.getElementById("sidebar");
   if (sidebarToggle && sidebar) {
     sidebarToggle.addEventListener("click", () => sidebar.classList.toggle("open"));
   }
 
-  // Mostrar/ocultar senha
   document.querySelectorAll(".password-toggle").forEach(button => {
     button.addEventListener("click", () => {
       const input = document.getElementById(button.dataset.target);
@@ -24,7 +21,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Contadores das estatísticas
   const counters = document.querySelectorAll(".counter");
   if (counters.length) {
     const animateCounter = counter => {
@@ -51,7 +47,6 @@ document.addEventListener("DOMContentLoaded", () => {
     counters.forEach(c => observer.observe(c));
   }
 
-  // Confirmação de saída
   const logout = document.getElementById("logoutBtn");
   if (logout) {
     logout.addEventListener("click", e => {
@@ -59,7 +54,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Fechar modais clicando no fundo ou no botão
   document.querySelectorAll("[data-close]").forEach(button => {
     button.addEventListener("click", () => {
       const modal = button.closest(".modal");

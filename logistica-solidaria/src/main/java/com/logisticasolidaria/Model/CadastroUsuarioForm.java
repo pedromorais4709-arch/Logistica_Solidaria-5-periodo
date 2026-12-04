@@ -6,7 +6,6 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
-/** Dados do formulário de cadastro (não é persistido diretamente). */
 public class CadastroUsuarioForm {
 
     @NotBlank(message = "Informe seu nome completo.")

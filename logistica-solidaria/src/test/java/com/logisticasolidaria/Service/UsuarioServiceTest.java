@@ -23,7 +23,7 @@ import static org.mockito.Mockito.when;
 class UsuarioServiceTest {
 
     private UsuarioRepository repository;
-    private final PasswordEncoder encoder = new BCryptPasswordEncoder(4); // custo baixo: teste rápido
+    private final PasswordEncoder encoder = new BCryptPasswordEncoder(4);
     private UsuarioService service;
 
     @BeforeEach

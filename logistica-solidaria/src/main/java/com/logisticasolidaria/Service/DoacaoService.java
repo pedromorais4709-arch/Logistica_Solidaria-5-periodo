@@ -35,11 +35,6 @@ public class DoacaoService {
                 .toList();
     }
 
-    /**
-     * Regras de negócio: categoria deve ser uma das permitidas, toda doação nova
-     * começa como "Pendente", recebe a data de hoje e pertence a quem a cadastrou
-     * (o cliente não define status, data nem dono).
-     */
     @Transactional
     public Doacao adicionar(Doacao doacao, Usuario doador) {
         if (!CATEGORIAS_VALIDAS.contains(doacao.getCategoria())) {

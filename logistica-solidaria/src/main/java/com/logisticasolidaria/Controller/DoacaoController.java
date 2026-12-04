@@ -25,7 +25,6 @@ public class DoacaoController {
         this.doacaoService = doacaoService;
     }
 
-    /** O cliente nunca define id, status, data nem dono da doação. */
     @InitBinder("doacao")
     void protegerCampos(WebDataBinder binder) {
         binder.setDisallowedFields("id", "status", "dataCadastro", "doador", "doador.*");

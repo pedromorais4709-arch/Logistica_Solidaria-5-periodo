@@ -1,6 +1,5 @@
 const loginForm = document.getElementById("loginForm");
 if (loginForm) {
-  // Validação rápida no navegador; a autenticação real é feita pelo servidor.
   loginForm.addEventListener("submit", e => {
     const email = document.getElementById("email");
     const senha = document.getElementById("senha");

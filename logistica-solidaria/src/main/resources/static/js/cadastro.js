@@ -1,4 +1,3 @@
-// Validação rápida no navegador. O servidor valida tudo de novo (a validação real é a do back-end).
 const cadastroForm = document.getElementById("cadastroForm");
 if (cadastroForm) {
   cadastroForm.addEventListener("submit", e => {

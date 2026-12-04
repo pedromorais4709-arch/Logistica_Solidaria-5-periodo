@@ -1,5 +1,3 @@
-# Sobe só a aplicação, usando o banco Neon (nuvem) definido em DB_URL / DB_USERNAME / DB_PASSWORD no .env:
-#   docker compose -f docker-compose.neon.yml up -d --build
 name: logistica-neon
 services:
   app:
